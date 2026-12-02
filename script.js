@@ -33,18 +33,20 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.addEventListener('click', () => {
         nav.classList.toggle('nav-open');
     });
-});
 
-// Smooth Scroll and Active State on Click
-navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href').substring(1);
-        const targetSection = document.getElementById(targetId);
-        window.scrollTo({ top: targetSection.offsetTop - 70, behavior: 'smooth' });
+    // Smooth Scroll and Active State on Click
+    const navLinks = document.querySelectorAll('.nav a[href^="#"]');
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const targetSection = document.getElementById(link.getAttribute('href').substring(1));
+            if (!targetSection) return;
+            e.preventDefault();
+            window.scrollTo({ top: targetSection.offsetTop - 70, behavior: 'smooth' });
 
-        // Update active state immediately on click
-        navLinks.forEach(nav => nav.classList.remove('active'));
-        link.classList.add('active');
+            // Update active state immediately on click, and close the mobile menu
+            navLinks.forEach(item => item.classList.remove('active'));
+            link.classList.add('active');
+            nav.classList.remove('nav-open');
+        });
     });
 });
